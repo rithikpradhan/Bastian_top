@@ -1,177 +1,141 @@
-// Footer.jsx
+import React from "react";
+
 const Footer = () => {
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
-    <footer className="footer-premium">
-      <div className="footer-background"></div>
-      <div className="footer-overlay"></div>
+    <footer className="footer-nocturne" id="contact">
+      {/* Shared golden bridge element flowing from Real Experience into Footer */}
+      <div className="shared-bridge" aria-hidden="true">
+        <span className="shared-bridge-line" />
+        <span className="shared-bridge-orb" />
+      </div>
 
-      <div className="footer-content">
-        {/* Top Section */}
-        <div className="footer-header">
-          <div className="footer-brand">
-            <h2 className="footer-logo">Bastian</h2>
-            <div className="footer-divider"></div>
-          </div>
-          <p className="footer-tagline">
-            Experience fine dining at its best in the heart of Brooklyn
-          </p>
-        </div>
+      <div className="footer-nocturne-inner">
+        {/* Top meta & social bar */}
+        <div className="footer-nocturne-top">
+          <span className="footer-meta-text">48th Floor Dining</span>
 
-        {/* Main Content Grid */}
-        <div className="footer-grid">
-          {/* Contact */}
-          <div className="footer-section">
-            <h3 className="footer-section-title">Contact</h3>
-            <div className="footer-section-content">
-              <div className="footer-contact-item">
+          <span className="footer-meta-text footer-meta-address">
+            Kohinoor Square, Dadar, Mumbai
+          </span>
+
+          <div className="footer-meta-actions">
+            <div className="footer-icon-group">
+              <a
+                href="https://instagram.com"
+                target="_blank"
+                rel="noreferrer"
+                className="footer-square-btn"
+                aria-label="Instagram"
+              >
                 <svg
-                  className="footer-icon"
+                  width="15"
+                  height="15"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth="2"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
                 >
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                  <circle cx="12" cy="10" r="3"></circle>
-                </svg>
-                <div>
-                  <p>237 Bedford Avenue</p>
-                  <p>Brooklyn, NY 11211</p>
-                </div>
-              </div>
-              <div className="footer-contact-item">
-                <svg
-                  className="footer-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                >
-                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-                </svg>
-                <a href="tel:+17185550123">+1 (718) 555-0123</a>
-              </div>
-              <div className="footer-contact-item">
-                <svg
-                  className="footer-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                >
-                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                  <polyline points="22,6 12,13 2,6"></polyline>
-                </svg>
-                <a href="mailto:info@bastian.com">info@bastian.com</a>
-              </div>
-            </div>
-          </div>
-
-          {/* Hours */}
-          <div className="footer-section">
-            <h3 className="footer-section-title">Hours</h3>
-            <div className="footer-section-content">
-              <div className="footer-hours">
-                <svg
-                  className="footer-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                >
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <polyline points="12 6 12 12 16 14"></polyline>
-                </svg>
-                <div className="footer-hours-list">
-                  <div className="footer-hours-row">
-                    <span>Mon - Thu</span>
-                    <span>11:30 AM - 10:00 PM</span>
-                  </div>
-                  <div className="footer-hours-row">
-                    <span>Fri - Sat</span>
-                    <span>11:30 AM - 11:00 PM</span>
-                  </div>
-                  <div className="footer-hours-row">
-                    <span>Sunday</span>
-                    <span>11:00 AM - 9:00 PM</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Quick Links */}
-          <div className="footer-section">
-            <h3 className="footer-section-title">Quick Links</h3>
-            <nav className="footer-nav">
-              <a href="#">Menu</a>
-              <a href="#">Reservations</a>
-              <a href="#">Private Events</a>
-              <a href="#">Gift Cards</a>
-              <a href="#">Careers</a>
-            </nav>
-          </div>
-
-          {/* Social & Newsletter */}
-          <div className="footer-section">
-            <h3 className="footer-section-title">Stay Connected</h3>
-
-            {/* Social Links */}
-            <div className="footer-social">
-              <a href="#" className="footer-social-link" aria-label="Facebook">
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" />
                 </svg>
               </a>
-              <a href="#" className="footer-social-link" aria-label="Instagram">
+
+              <a
+                href="https://twitter.com"
+                target="_blank"
+                rel="noreferrer"
+                className="footer-square-btn"
+                aria-label="Twitter"
+              >
                 <svg
+                  width="15"
+                  height="15"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth="2"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
                 >
-                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                  <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z" />
                 </svg>
               </a>
-              <a href="#" className="footer-social-link" aria-label="Twitter">
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path>
+
+              <a
+                href="mailto:reservations@bastian.co.in"
+                className="footer-square-btn"
+                aria-label="Email reservations"
+              >
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="m22 2-7 20-4-9-9-4Z" />
+                  <path d="M22 2 11 13" />
                 </svg>
               </a>
             </div>
 
-            {/* Newsletter */}
-            <div className="footer-newsletter">
-              <p className="footer-newsletter-text">
-                Subscribe to our newsletter
-              </p>
-              <form className="footer-newsletter-form">
-                <input type="email" placeholder="Your email" />
-                <button type="submit">Join</button>
-              </form>
-            </div>
+            <span className="footer-actions-divider" aria-hidden="true" />
+
+            <button
+              type="button"
+              className="footer-square-btn footer-top-btn"
+              onClick={scrollToTop}
+              aria-label="Scroll back to top"
+            >
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M12 19V5" />
+                <path d="m5 12 7-7 7 7" />
+              </svg>
+            </button>
           </div>
         </div>
 
-        {/* Bottom Divider */}
-        <div className="footer-bottom-divider"></div>
-
-        {/* Bottom Section */}
-        <div className="footer-bottom">
-          <p>© 2025 Bastian Restaurant. All rights reserved.</p>
-          <div className="footer-bottom-links">
-            <a href="#">Privacy Policy</a>
-            <a href="#">Terms of Service</a>
-            <a href="#">Accessibility</a>
-          </div>
+        {/* Monumental metallic display wordmark */}
+        <div className="footer-wordmark-wrap" aria-hidden="true">
+          <span className="footer-wordmark">Bastian</span>
         </div>
       </div>
 
-      {/* Decorative Elements */}
-      <div className="footer-decoration footer-decoration-1"></div>
-      <div className="footer-decoration footer-decoration-2"></div>
+      {/* Bottom legal bar */}
+      <div className="footer-nocturne-bottom">
+        <div className="footer-bottom-inner">
+          <p className="footer-bottom-copy">© 2026 BASTIAN™</p>
+
+          <a href="#cookies" className="footer-bottom-link">
+            Cookie Policy
+          </a>
+
+          <a href="#terms" className="footer-bottom-link">
+            Terms &amp; Conditions
+          </a>
+
+          <p className="footer-bottom-credit">Dadar West, Mumbai</p>
+        </div>
+      </div>
     </footer>
   );
 };

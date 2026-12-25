@@ -1,16 +1,8 @@
 import React, { useRef, useState, useEffect } from "react";
-import eco from "../assets/eco.png";
-import luxury from "../assets/luxury.webp";
-import service from "../assets/services.webp";
-import arrow from "../assets/asset 18.svg";
-import menuBg from "../assets/asset 23.webp";
-import imgA from "../assets/asset 8.webp";
-import imgB from "../assets/asset 9.webp";
-import imgC from "../assets/img7-dW175K5d.webp";
-import imgD from "../assets/img8-BqXhpjWU.webp";
-import imgE from "../assets/img5-0epl5QK5.webp";
-import imgF from "../assets/img17-Cptd8pNE.webp";
-import imgG from "../assets/img13-BEemWp3p.webp";
+import dishLobster from "../assets/food-2.webp";
+import dishCrudo from "../assets/food-5.webp";
+import dishBrie from "../assets/food-3.webp";
+import dishSecret from "../assets/food-9.webp";
 import imgH from "../assets/post-16.jpg";
 import imgI from "../assets/post-15.jpg";
 import imgJ from "../assets/post-17.jpg";
@@ -21,11 +13,37 @@ import video1 from "../assets/video_6.mp4";
 import video2 from "../assets/video_7.mp4";
 import video3 from "../assets/video_8.mp4";
 import { motion, AnimatePresence } from "framer-motion";
+
+const TONIGHTS_SPECIALS = [
+  {
+    id: "lobster-thermidor",
+    name: "Butter-Poached Lobster",
+    note: "Herb butter, aged parmesan & charred lime",
+    image: dishLobster,
+    alt: "Butter-Poached Lobster finished with fresh lime",
+  },
+  {
+    id: "hamachi-crudo",
+    name: "Citrus Hamachi Crudo",
+    note: "Yuzu ponzu, crispy shallots & green chili oil",
+    image: dishCrudo,
+    alt: "Citrus Hamachi Crudo with gourmet small plates",
+  },
+  {
+    id: "baked-brie",
+    name: "Honey-Glazed Baked Brie",
+    note: "Warm brioche, roasted figs & wildflower honey",
+    image: dishBrie,
+    alt: "Honey-Glazed Baked Brie with figs and nuts",
+  },
+];
+
 const MenuSection = ({ branch }) => {
   const sectionRef = useRef(null);
   const images = [imgH, imgI, imgJ, imgK, imgL];
 
   const [index, setIndex] = useState(0);
+  const [secretRevealed, setSecretRevealed] = useState(false);
 
   // Auto-slide with pause
   useEffect(() => {
@@ -34,104 +52,115 @@ const MenuSection = ({ branch }) => {
     }, 2500); // 2 sec pause + 0.5s transition
 
     return () => clearTimeout(timer);
-  }, [index]);
+  }, [index, images.length]);
 
   if (branch === "main") {
     return (
-      <section id="menu" className="menu" ref={sectionRef}>
-        <motion.div
-          className="banner_img"
-          style={{ backgroundImage: `url(${menuBg})` }}
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          viewport={{ amount: 0.2 }}
-        ></motion.div>
-
-        <div className="menu_section">
-          <motion.div
-            className="heading"
-            initial={{ opacity: 0, x: -60 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut", delay: 1 }}
-            viewport={{ amount: 0.2 }}
-          >
-            <p>Our Menu</p>
-            <h1>Explore Bastian</h1>
-            <a href="#">
-              Bastian at the top{" "}
-              <img src={arrow} alt="" style={{ width: 16 }} />
-            </a>
-          </motion.div>
-
-          <motion.div
-            className="menu_para"
-            initial={{ opacity: 0, x: 60 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.5, ease: "easeOut" }}
-            viewport={{ amount: 0.2 }}
-          >
-            <p>
-              Bastian At The Top presents an unparalleled fusion of bold,
-              captivating interiors and breathtaking 360-degree vistas,
-              delectable cuisine and tantalising libations, and the unmistakable
-              Bastian ambiance — simultaneously thrilling and inviting.
-            </p>
-            <div className="mini_des">
-              <span>
-                <img src={eco} alt="" /> Seasonal Ingredients
-              </span>
-              <span>
-                <img src={luxury} alt="" /> Warm Service
-              </span>
-              <span>
-                <img src={service} alt="" /> Luxurious Atmosphere
-              </span>
-            </div>
-          </motion.div>
+      <section id="menu" className="specials-section" ref={sectionRef}>
+        <div className="specials-seam-blend" aria-hidden="true">
+          <span className="specials-top-rule" />
+          <span className="specials-rule-glint" />
         </div>
+        <div className="specials-inner">
+          {/* Editorial top header (scroll-choreographed by GSAP) */}
+          <div className="specials-header">
+            <h2 className="specials-title">
+              <span className="specials-title-line">Tonight&apos;s</span>
+              <span className="specials-title-line specials-title-indent">
+                Special
+              </span>
+            </h2>
 
-        <motion.div
-          className="menu_cards"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-          variants={{
-            visible: {
-              transition: {
-                staggerChildren: 0.08,
-              },
-            },
-          }}
-        >
-          {[imgA, imgB, imgC, imgD, imgE, imgF, imgG].map((img, i) => (
-            <motion.img
-              key={i}
-              src={img}
-              alt=""
-              className={i % 2 === 0 ? "image_class-2" : "image_class-1"}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.6,
-                delay: i * 0.1,
-                ease: [0.22, 1, 0.36, 1],
+            <p className="specials-intro">
+              Small plates designed to awaken the senses. Each dish combines
+              warmth, contrast, and texture, setting the tone for the meal
+              ahead.
+            </p>
+          </div>
+
+          {/* 4-column architectural dish showcase (stacked deck deals outward on scroll) */}
+          <div className="specials-grid">
+            {TONIGHTS_SPECIALS.map((dish) => (
+              <article key={dish.id} className="special-card">
+                <img
+                  src={dish.image}
+                  alt={dish.alt}
+                  className="special-card-img"
+                />
+                <div className="special-card-vignette" aria-hidden="true" />
+                <span className="special-card-flash" aria-hidden="true" />
+                <div className="special-card-info">
+                  <span className="special-card-note">{dish.note}</span>
+                  <h3 className="special-card-name">{dish.name}</h3>
+                </div>
+              </article>
+            ))}
+
+            {/* 4th Signature Card: Fluted amber curtain over Chef's Secret Plate */}
+            <article
+              className={`special-card special-card-secret ${
+                secretRevealed ? "is-revealed" : ""
+              }`}
+              role="button"
+              tabIndex={0}
+              aria-pressed={secretRevealed}
+              aria-label="Reveal Chef's Secret Plate"
+              onClick={() => setSecretRevealed((prev) => !prev)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  setSecretRevealed((prev) => !prev);
+                }
               }}
-              viewport={{ once: true }}
-              variants={{
-                hidden: { opacity: 0, y: 30 },
-                visible: {
-                  opacity: 1,
-                  y: 0,
-                  transition: {
-                    duration: 0.5,
-                    ease: "easeOut",
-                  },
-                },
-              }}
-            />
-          ))}
-        </motion.div>
+            >
+              <img
+                src={dishSecret}
+                alt="Bastian signature layered chocolate dessert"
+                className="special-card-img special-secret-img"
+              />
+
+              {/* Split pleated amber velvet curtain */}
+              <div className="special-curtain" aria-hidden="true">
+                <span className="curtain-half curtain-left" />
+                <span className="curtain-half curtain-right" />
+                <span className="curtain-glow" />
+              </div>
+
+              <span className="special-card-flash" aria-hidden="true" />
+
+              <div className="special-secret-badge">
+                <svg
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="7" />
+                  <path d="M12 9v3l2 1.5" />
+                  <path d="M9.5 2h5M9.5 22h5" />
+                </svg>
+                <span>
+                  {secretRevealed ? "Now serving" : "Unlocked after 12:00pm"}
+                </span>
+              </div>
+
+              <div className="special-card-vignette" aria-hidden="true" />
+              <div className="special-card-info">
+                <span className="special-card-note">
+                  {secretRevealed
+                    ? "Signature Bastian layered chocolate dessert"
+                    : "Hover or tap to part the curtain"}
+                </span>
+                <h3 className="special-card-name">Chef&apos;s Secret Plate</h3>
+              </div>
+            </article>
+          </div>
+        </div>
       </section>
     );
   }

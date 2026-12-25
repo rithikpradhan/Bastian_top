@@ -3,6 +3,9 @@ import Hero from "./components/Hero.jsx";
 import About from "./components/About.jsx";
 import Gallery from "./components/Gallery.jsx";
 import Menu from "./components/Menu.jsx";
+import BookTable from "./components/BookTable.jsx";
+import RealExperience from "./components/RealExperience.jsx";
+import ScrollChoreography from "./components/ScrollChoreography.jsx";
 import Ourstory from "./pages/Ourstory.jsx";
 import BuzzPage from "./pages/Buzz.jsx";
 import ScrollToTop from "./pages/ScrollToTop.jsx";
@@ -25,6 +28,7 @@ function App() {
           path="/"
           element={
             <>
+              <ScrollChoreography branch={branch} />
               <Hero branch={branch} setBranch={setBranch} />
 
               <main>
@@ -33,11 +37,13 @@ function App() {
                 <Gallery branch={branch} />
 
                 <Menu branch={branch} />
+
+                <BookTable />
+
+                <RealExperience />
               </main>
 
-              <footer>
-                <Footer />
-              </footer>
+              <Footer />
             </>
           }
         />
